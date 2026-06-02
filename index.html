@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MUDASSAR KING MK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-bg: #F2F2F7;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--ios-bg);
+            color: #1d1d1f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434343 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: saturate(180%) blur(25px);
+            -webkit-backdrop-filter: saturate(180%) blur(25px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.08);
+        }
+
+        /* WhatsApp Icon - original green brand */
+        .social-link {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .social-link.whatsapp { 
+            color: #25D366; 
+            background: white;
+        }
+        .social-link.whatsapp:hover { 
+            background: #25D366; 
+            color: white;
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* RGB Glowing Border Logic */
+        .rgb-card-container {
+            position: relative;
+            padding: 3px;
+            border-radius: 43px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .rgb-card-container::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                #ff0000, #ff7300, #fffb00, #48ff00, 
+                #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000
+            );
+            animation: rotateRGB 4s linear infinite;
+        }
+
+        @keyframes rotateRGB {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .profile-orbit {
+            position: relative;
+            padding: 10px;
+            border: 2px dashed var(--ios-blue);
+            border-radius: 50%;
+            animation: rotateOrbit 20s linear infinite;
+        }
+
+        @keyframes rotateOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .profile-img-container { animation: counter-rotate 20s linear infinite; }
+        @keyframes counter-rotate { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+        .text-gradient {
+            background: linear-gradient(to right, #007AFF, #5856D6, #FF2D55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-ios {
+            background: var(--ios-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-ios:active { transform: scale(0.96); }
+
+        .whatsapp-direct-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border: none;
+            width: auto;
+        }
+        .whatsapp-direct-btn:active { transform: scale(0.96); }
+        .whatsapp-direct-btn:hover { background: #20b859; transform: translateY(-2px); }
+
+        @media (max-width: 640px) {
+            .grid-cols-2 { gap: 14px; }
+            section { padding-top: 60px; }
+            .about-card { border-radius: 30px; padding: 1.5rem !important; }
+            .rgb-card-container { border-radius: 33px; }
+            .social-link { width: 44px; height: 44px; }
+            .whatsapp-direct-btn { padding: 10px 20px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-glass fixed top-0 w-full z-[100] py-3 px-4 md:px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="logo-text text-2xl md:text-3xl font-bold italic tracking-wide">MUDASSAR KING MK</span>
+            </div>
+            
+            <div class="flex items-center gap-3 md:gap-4">
+                <a href="https://mudassirking.ct.ws/" target="_blank" class="social-link whatsapp" aria-label="WhatsApp">
+                    <i data-lucide="message-circle" size="26" stroke-width="1.8"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="max-w-6xl mx-auto px-4 mt-8 pt-12 md:pt-16">
+        <div class="rgb-card-container">
+            <div class="about-card p-6 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                <div class="profile-orbit">
+                    <div class="profile-img-container w-44 h-44 md:w-64 md:h-64 rounded-full overflow-hidden border-8 border-white shadow-xl">
+                        <img src="https://i.postimg.cc/QdCFfCtd/drawable4.jpg" alt="Saqib" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="flex-1 text-center md:text-left">
+                    <span class="px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-bold tracking-widest uppercase">Verified Profile</span>
+                    <h2 class="text-5xl md:text-7xl font-extrabold tracking-tighter mt-4 mb-2 text-gradient uppercase">MUDASSAR</h2>
+                    <p class="text-xl md:text-2xl font-serif italic text-gray-500 mb-6">👻 MY LIFE MY RULES 👻</p>
+                    
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-4 mb-5 max-w-md mx-auto md:mx-0">
+                        <div class="flex flex-col"><span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Location</span><span class="font-bold text-lg">Pakistan, Okara</span></div>
+                        <div class="flex flex-col"><span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Profession</span><span class="font-bold text-lg">Computer</span></div>
+                        <div class="flex flex-col col-span-2"><span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Phone</span><span class="font-bold text-xl text-blue-600">0326-4820107</span></div>
+                    </div>
+
+                    <!-- WhatsApp button only (More About Saqib button removed) -->
+                    <div class="flex justify-center md:justify-start mb-6">
+                        <button onclick="openWhatsAppChat()" class="whatsapp-direct-btn">
+                            <i data-lucide="message-circle" size="20"></i> Chat on WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="relative py-4 px-6 bg-white/50 rounded-2xl border border-white shadow-inner">
+                        <i data-lucide="quote" class="absolute -top-2 -left-2 text-blue-200" size="30"></i>
+                        <p class="text-gray-700 leading-relaxed text-sm font-medium italic">
+                            "👻 HUM_USTAD_HEIN_UN_K
+                            JIN_K_TUM_GHULAM_HO 👻"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // WhatsApp chat function (opens new tab)
+        function openWhatsAppChat() {
+            const phoneNumber = "+923264820107";
+            const message = "*Hi* ! *MUDASSAR KING MK*.";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Initialize Lucide icons on page load
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            } else {
+                setTimeout(() => {
+                    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+                }, 200);
+            }
+        });
+
+        window.addEventListener('load', function() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
